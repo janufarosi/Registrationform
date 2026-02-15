@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register form</title>
+    <link rel="stylesheet" href="CSS/form.css">
+</head>
+<body>
+    
+<div class="form-container">
+    <h2>Registration Form</h2>
+
+    <form id="registerForm">
+
+        <div class="formgroup">
+            <label>Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+            <div class="error" id="nameError"></div>
+        </div>
+
+        <div class="formgroup">
+            <label>Email</label>
+            <input type="text" id="email" placeholder="Enter your email">
+            <div class="error" id="emailError"></div>
+        </div>
+
+        <div class="formgroup">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter password">
+            <div class="error" id="passwordError"></div>
+        </div>
+
+        <div class="formgroup">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm password">
+            <div class="error" id="confirmError"></div>
+        </div>
+
+        <button type="submit">Register</button>
+
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById("registerForm");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        let isValid = true;
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+        document.getElementById("nameError").innerText = "";
+        document.getElementById("emailError").innerText = "";
+        document.getElementById("passwordError").innerText = "";
+        document.getElementById("confirmError").innerText = "";
+
+        if (name === "") {
+            document.getElementById("nameError").innerText = "Name is required";
+            isValid = false;
+        }
+
+        const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+        if (email === "") {
+            document.getElementById("emailError").innerText = "Email is required";
+            isValid = false;
+        } else if (!email.match(emailPattern)) {
+            document.getElementById("emailError").innerText = "Enter valid email";
+            isValid = false;
+        }
+
+        if (password === "") {
+            document.getElementById("passwordError").innerText = "Password is required";
+            isValid = false;
+        }
+
+        if (confirmPassword === "") {
+            document.getElementById("confirmError").innerText = "Confirm your password";
+            isValid = false;
+        } else if (password !== confirmPassword) {
+            document.getElementById("confirmError").innerText = "Passwords do not match";
+            isValid = false;
+        }
+
+        if (isValid) {
+            alert("Registration Successful!");
+            form.reset();
+        }
+    });
+</script>
+</body>
+</html>
